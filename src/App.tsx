@@ -1,0 +1,52 @@
+import { useCallback, useState } from 'react'
+import { BentoSection } from './components/BentoSection'
+import { ContactSection } from './components/ContactSection'
+import { Footer } from './components/Footer'
+import { HeroSection } from './components/HeroSection'
+import { Navbar } from './components/Navbar'
+import { ProjectsSection } from './components/ProjectsSection'
+import { ToastContainer, type ToastMessage } from './components/ToastContainer'
+import { siteConfig } from './data/profile'
+
+export function App() {
+  const [toasts, setToasts] = useState<ToastMessage[]>([])
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id))
+  }, [])
+
+  const pushToast = useCallback(
+    (toast: Omit<ToastMessage, 'id'>) => {
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+      setToasts((prev) => [...prev, { ...toast, id }])
+      window.setTimeout(() => {
+        dismissToast(id)
+      }, 4200)
+    },
+    [dismissToast]
+  )
+
+  const handleDownloadCv = useCallback(() => {
+    pushToast({
+      title: 'Downloading CV',
+      description: `${siteConfig.cvDownload.fileName} download started.`,
+      variant: 'info',
+    })
+  }, [pushToast])
+
+  return (
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+      <Navbar onDownloadCv={handleDownloadCv} />
+      <main>
+        <HeroSection />
+        <BentoSection />
+        <ProjectsSection />
+        <ContactSection onNotify={pushToast} />
+      </main>
+      <Footer />
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+    </div>
+  )
+}
+
+export default App
