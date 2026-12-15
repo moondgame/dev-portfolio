@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#09090B"/>
+  <rect x="36" y="32" width="728" height="416" rx="16" fill="#121216" stroke="#27272A" stroke-width="1.5"/>
+  <!-- Camera Frame -->
+  <rect x="58" y="56" width="684" height="368" rx="12" fill="#09090B" stroke="#27272A"/>
+  <!-- Finger-Tracked Portal Window -->
+  <rect x="260" y="114" width="280" height="232" rx="16" fill="#06B6D4" fill-opacity="0.1" stroke="#06B6D4" stroke-width="2.5"/>
+  <rect x="260" y="88" width="188" height="24" rx="6" fill="#06B6D4"/>
+  <text x="272" y="104" fill="#09090B" font-family="monospace" font-size="11" font-weight="bold">PORTAL: NEON / THERMAL</text>
+  <!-- Hand Landmark Skeleton -->
+  <g stroke="#6366F1" stroke-width="2.5">
+    <line x1="258" y1="230" x2="220" y2="275"/>
+    <line x1="220" y1="275" x2="215" y2="328"/>
+    <line x1="542" y1="230" x2="580" y2="275"/>
+    <line x1="580" y1="275" x2="585" y2="328"/>
+  </g>
+  <circle cx="258" cy="230" r="6" fill="#06B6D4"/>
+  <circle cx="220" cy="275" r="5" fill="#6366F1"/>
+  <circle cx="542" cy="230" r="6" fill="#06B6D4"/>
+  <circle cx="580" cy="275" r="5" fill="#6366F1"/>
+  <!-- Inside Portal Waves -->
+  <path d="M286 240 C330 185, 380 285, 420 220 C455 165, 485 265, 514 210" stroke="#22D3EE" stroke-width="3" fill="none"/>
+  <path d="M286 270 C330 215, 380 315, 420 250 C455 195, 485 295, 514 240" stroke="#6366F1" stroke-width="2" fill="none"/>
+  <!-- Bottom Status -->
+  <text x="78" y="402" fill="#06B6D4" font-family="monospace" font-size="12">RETROLENS // PYTHON + OPENCV + MEDIAPIPE</text>
+  <text x="530" y="402" fill="#A1A1AA" font-family="monospace" font-size="12">11 LIVE FILTERS</text>
+</svg>

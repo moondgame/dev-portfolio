@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#09090B"/>
+  <rect x="36" y="32" width="728" height="416" rx="16" fill="#121216" stroke="#27272A" stroke-width="1.5"/>
+  <!-- Browser Header -->
+  <line x1="36" y1="82" x2="764" y2="82" stroke="#27272A"/>
+  <circle cx="64" cy="57" r="5" fill="#3F3F46"/>
+  <circle cx="84" cy="57" r="5" fill="#3F3F46"/>
+  <circle cx="104" cy="57" r="5" fill="#06B6D4"/>
+  <text x="128" y="61" fill="#A1A1AA" font-family="monospace" font-size="12">pasarku-six.vercel.app // React + Vite Storefront</text>
+  <!-- Product Cards Grid -->
+  <g transform="translate(64,108)">
+    <rect width="208" height="296" rx="12" fill="#09090B" stroke="#27272A"/>
+    <rect x="16" y="16" width="176" height="148" rx="8" fill="#06B6D4" fill-opacity="0.14" stroke="#06B6D4" stroke-opacity="0.4"/>
+    <rect x="16" y="182" width="128" height="14" rx="4" fill="#E4E4E7"/>
+    <rect x="16" y="206" width="84" height="10" rx="4" fill="#52525B"/>
+    <rect x="16" y="242" width="176" height="36" rx="8" fill="#06B6D4"/>
+  </g>
+  <g transform="translate(296,108)">
+    <rect width="208" height="296" rx="12" fill="#09090B" stroke="#27272A"/>
+    <rect x="16" y="16" width="176" height="148" rx="8" fill="#6366F1" fill-opacity="0.16" stroke="#6366F1" stroke-opacity="0.4"/>
+    <rect x="16" y="182" width="140" height="14" rx="4" fill="#E4E4E7"/>
+    <rect x="16" y="206" width="96" height="10" rx="4" fill="#52525B"/>
+    <rect x="16" y="242" width="176" height="36" rx="8" fill="#18181B" stroke="#27272A"/>
+  </g>
+  <g transform="translate(528,108)">
+    <rect width="208" height="296" rx="12" fill="#09090B" stroke="#27272A"/>
+    <rect x="16" y="16" width="176" height="148" rx="8" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.35"/>
+    <rect x="16" y="182" width="116" height="14" rx="4" fill="#E4E4E7"/>
+    <rect x="16" y="206" width="78" height="10" rx="4" fill="#52525B"/>
+    <rect x="16" y="242" width="176" height="36" rx="8" fill="#18181B" stroke="#27272A"/>
+  </g>
+</svg>

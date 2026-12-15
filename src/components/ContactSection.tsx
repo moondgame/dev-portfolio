@@ -4,11 +4,12 @@ import {
   Check,
   Clock,
   Copy,
+  ExternalLink,
   Mail,
   MapPin,
   Send,
 } from 'lucide-react'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { GitHubIcon } from './BrandIcons'
 import { contactData, siteConfig } from '../data/profile'
 import type { ToastMessage } from './ToastContainer'
 
@@ -193,13 +194,13 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href={siteConfig.socials.linkedin}
+                  href={siteConfig.socials.linktree}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-[#27272A] bg-[#09090B] px-3.5 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
                 >
-                  <LinkedInIcon className="h-3.5 w-3.5 text-[#6366F1]" />
-                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#6366F1]" />
+                  <span>Linktree</span>
                 </a>
               </div>
             </div>

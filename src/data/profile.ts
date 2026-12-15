@@ -11,8 +11,8 @@ export interface MultidisciplinaryPillar {
 }
 
 export const siteConfig = {
-  brandName: 'raka.dev',
-  fullName: 'Raka Pratama',
+  brandName: 'moond.dev',
+  fullName: 'Moond',
   roles: ['Software Engineer', 'Game Developer', 'Full-Stack Builder'],
   availabilityBadge: 'Open for Engineering & Game Dev Collaborations',
   heroEyebrow: 'SYSTEMS // 3D WORLDS // FULL-STACK',
@@ -25,19 +25,18 @@ export const siteConfig = {
   },
   secondaryCta: {
     label: 'GitHub Profile',
-    href: 'https://github.com/rakapratama',
+    href: 'https://github.com/moondgame',
   },
   cvDownload: {
     label: 'Download CV',
     url: '/CV_Developer.pdf',
-    fileName: 'Raka_Pratama_CV.pdf',
+    fileName: 'Moond_CV.pdf',
   },
-  email: 'raka.pratama@devstudio.io',
-  location: 'Jakarta, Indonesia (UTC+7)',
+  email: 'moondgame1@gmail.com',
+  location: 'Indonesia (UTC+7)',
   socials: {
-    github: 'https://github.com/rakapratama',
-    linkedin: 'https://linkedin.com/in/rakapratama',
-    roblox: 'https://create.roblox.com',
+    github: 'https://github.com/moondgame',
+    linktree: 'https://moondgame.github.io/linktree-moond/',
   },
 }
 
@@ -134,6 +133,6 @@ export const contactData = {
   },
   footer: {
     tagline: 'Crafted with React, TypeScript, Tailwind CSS & Framer Motion.',
-    copyright: `© ${new Date().getFullYear()} Raka Pratama. All systems operational.`,
+    copyright: `© ${new Date().getFullYear()} Moond. All systems operational.`,
   },
 }
