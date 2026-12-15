@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Menu, Terminal, X } from 'lucide-react'
 import { navLinks } from '../data/navigation'
 import { siteConfig } from '../data/profile'
+import { resolveAssetUrl } from '../utils/assets'
 
 interface NavbarProps {
   onDownloadCv: () => void
@@ -44,7 +45,7 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
         {/* Actions */}
         <div className="flex items-center gap-3">
           <a
-            href={siteConfig.cvDownload.url}
+            href={resolveAssetUrl(siteConfig.cvDownload.url)}
             download={siteConfig.cvDownload.fileName}
             onClick={onDownloadCv}
             className="hidden items-center gap-2 rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-4 py-2 font-mono text-xs font-medium text-[#06B6D4] transition-all hover:border-[#06B6D4] hover:bg-[#06B6D4]/20 sm:inline-flex"
@@ -87,7 +88,7 @@ export function Navbar({ onDownloadCv }: NavbarProps) {
                 </a>
               ))}
               <a
-                href={siteConfig.cvDownload.url}
+                href={resolveAssetUrl(siteConfig.cvDownload.url)}
                 download={siteConfig.cvDownload.fileName}
                 onClick={() => {
                   setMobileOpen(false)

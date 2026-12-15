@@ -9,6 +9,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '../data/projects'
+import { resolveAssetUrl } from '../utils/assets'
 import { ProjectModal } from './ProjectModal'
 
 export function ProjectsSection() {
@@ -107,8 +108,8 @@ export function ProjectsSection() {
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-[#27272A] bg-[#09090B]">
                   {project.videoUrl ? (
                     <video
-                      src={project.videoUrl}
-                      poster={project.thumbnail}
+                      src={resolveAssetUrl(project.videoUrl)}
+                      poster={resolveAssetUrl(project.thumbnail)}
                       autoPlay
                       loop
                       muted
@@ -117,7 +118,7 @@ export function ProjectsSection() {
                     />
                   ) : (
                     <img
-                      src={project.thumbnail}
+                      src={resolveAssetUrl(project.thumbnail)}
                       alt={project.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

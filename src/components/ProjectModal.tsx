@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, ExternalLink, Layers, Play, X } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
 import type { ProjectItem } from '../data/projects'
+import { resolveAssetUrl } from '../utils/assets'
 
 interface ProjectModalProps {
   project: ProjectItem | null
@@ -55,8 +56,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#27272A] bg-[#09090B]">
               {project.videoUrl ? (
                 <video
-                  src={project.videoUrl}
-                  poster={project.thumbnail}
+                  src={resolveAssetUrl(project.videoUrl)}
+                  poster={resolveAssetUrl(project.thumbnail)}
                   autoPlay
                   loop
                   muted
@@ -65,7 +66,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 />
               ) : (
                 <img
-                  src={project.thumbnail}
+                  src={resolveAssetUrl(project.thumbnail)}
                   alt={project.title}
                   className="h-full w-full object-cover"
                 />

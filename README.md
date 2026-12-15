@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Modern, responsive, dark-themed portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
-Currently, two official plugins are available:
+## Customization
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+All editable portfolio content is separated inside `src/data/`:
 
-## React Compiler
+- `src/data/profile.ts` — Name, roles, bio, highlights, contact settings, and social links
+- `src/data/navigation.ts` — Sticky navbar links
+- `src/data/skills.ts` — Interactive Tech Stack categories & skill details
+- `src/data/projects.ts` — Featured projects, filter categories, features, and architecture breakdowns
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Publish on GitHub Pages
+
+This repository includes an automated GitHub Actions workflow at `.github/workflows/deploy.yml`.
+
+1. Open your repository on GitHub: **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Every push to `main` automatically builds and publishes the site to:
+   `https://<username>.github.io/<repo-name>/`
