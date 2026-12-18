@@ -133,6 +133,13 @@ export function ProjectsSection() {
                     </span>
                   </div>
 
+                  {project.videoUrl && (
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B]/90 px-2 py-1 font-mono text-[10px] text-zinc-300 backdrop-blur">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#06B6D4]" />
+                      <span>PREVIEW</span>
+                    </div>
+                  )}
+
                   <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-md border border-[#27272A] bg-[#09090B]/90 px-2.5 py-1 font-mono text-[11px] text-zinc-300 opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100">
                     <Layers className="h-3 w-3 text-[#6366F1]" />
                     <span>Architecture</span>

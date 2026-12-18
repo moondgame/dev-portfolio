@@ -32,6 +32,17 @@ export const siteConfig = {
     url: '/CV_Developer.pdf',
     fileName: 'Moond_CV.pdf',
   },
+  media: {
+    heroVideo: '/media/hero-ambient.webm',
+    heroBackdrop: '/images/hero-backdrop.png',
+    avatar: '/images/moond-avatar.png',
+  },
+  telemetryStream: [
+    'roblox.luau :: ECS_TICK 60.0Hz',
+    'react.konva :: STAGE_RENDER 16ms',
+    'opencv.mp   :: PORTAL_FPS 60',
+    'vite.build  :: BUNDLE_OK 1.1s',
+  ],
   email: 'moondgame1@gmail.com',
   location: 'Indonesia (UTC+7)',
   socials: {

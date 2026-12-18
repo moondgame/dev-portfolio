@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { AmbientBackground } from './components/AmbientBackground'
 import { BentoSection } from './components/BentoSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
@@ -35,7 +36,8 @@ export function App() {
   }, [pushToast])
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+    <div className="relative min-h-screen text-zinc-100">
+      <AmbientBackground />
       <Navbar onDownloadCv={handleDownloadCv} />
       <main>
         <HeroSection />

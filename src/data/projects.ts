@@ -50,6 +50,7 @@ export const projects: ProjectItem[] = [
     description:
       'Modular block-puzzle game built with vanilla JavaScript, offline Service Worker caching, bilingual ID/EN localization, and Supabase online leaderboard integration.',
     thumbnail: '/projects/blox-blast.svg',
+    videoUrl: '/media/blox-blast-preview.webm',
     technologies: ['JavaScript', 'PWA / Service Worker', 'Supabase', 'Android', 'Web Audio'],
     liveUrl: 'https://moondgame.github.io/blox-blast/',
     liveLabel: 'Play Demo',
@@ -96,6 +97,7 @@ export const projects: ProjectItem[] = [
     description:
       'Interactive web studio for designing custom flower bouquets on a 2D canvas with transform physics, persistent IndexedDB storage, and Zustand state stores.',
     thumbnail: '/projects/pita-petal.svg',
+    videoUrl: '/media/pita-petal-preview.webm',
     technologies: ['React 19', 'TypeScript', 'React-Konva', 'Zustand', 'Tailwind CSS'],
     liveUrl: 'https://github.com/moondgame/Pita-and-Petal',
     liveLabel: 'Live Demo',
@@ -142,6 +144,7 @@ export const projects: ProjectItem[] = [
     description:
       'Interactive computer vision camera pipeline using Python, OpenCV, and MediaPipe hand landmarks to create finger-controlled visual portals with 11 real-time filters.',
     thumbnail: '/projects/retrolens-cv.svg',
+    videoUrl: '/media/retrolens-preview.webm',
     technologies: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'TFLite'],
     liveUrl: 'https://github.com/moondgame/trenn',
     liveLabel: 'Live Demo',
@@ -188,6 +191,7 @@ export const projects: ProjectItem[] = [
     description:
       'Responsive storefront and marketplace web application built with React and Vite, deployed live on Vercel for fast browsing and product discovery.',
     thumbnail: '/projects/pasarku.svg',
+    videoUrl: '/media/pasarku-preview.webm',
     technologies: ['React', 'Vite', 'JavaScript', 'CSS', 'Vercel'],
     liveUrl: 'https://pasarku-six.vercel.app',
     liveLabel: 'Live Demo',
@@ -228,6 +232,7 @@ export const projects: ProjectItem[] = [
     description:
       'Public university schedule web app powered by Firebase Firestore onSnapshot listeners, featuring today highlighting, .ics calendar export, print mode, and PWA support.',
     thumbnail: '/projects/web-jadwal.svg',
+    videoUrl: '/media/web-jadwal-preview.webm',
     technologies: ['JavaScript', 'Firebase Firestore', 'PWA', 'HTML/CSS', 'ICS Export'],
     liveUrl: 'https://moondgame.github.io/web-jadwal-v3/',
     liveLabel: 'Live Demo',
@@ -274,6 +279,7 @@ export const projects: ProjectItem[] = [
     description:
       'Minimalist personal link hub crafted with clean HTML, CSS, and JavaScript, serving as a fast central directory for Moond profiles and social links.',
     thumbnail: '/projects/linktree-moond.svg',
+    videoUrl: '/media/linktree-preview.webm',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
     liveUrl: 'https://moondgame.github.io/linktree-moond/',
     liveLabel: 'Live Demo',

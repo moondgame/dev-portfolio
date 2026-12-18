@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Box, Compass, Cpu, Gamepad2, Globe, Layers, Terminal } from 'lucide-react'
-import { aboutData } from '../data/profile'
+import { aboutData, siteConfig } from '../data/profile'
 import { skillCategories, techStackMeta, type SkillItem } from '../data/skills'
+import { resolveAssetUrl } from '../utils/assets'
 
 const categoryIconMap = {
   'game-dev': Gamepad2,
@@ -51,22 +52,38 @@ export function BentoSection() {
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#06B6D4]/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
             />
-            <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#06B6D4]">
-              <Compass className="h-4 w-4" />
-              <span>{aboutData.bioCard.eyebrow}</span>
+            <img
+              src={resolveAssetUrl(siteConfig.media.heroBackdrop)}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.07] transition-opacity duration-500 group-hover:opacity-[0.14]"
+            />
+            <div className="relative z-10 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#06B6D4]">
+                <Compass className="h-4 w-4" />
+                <span>{aboutData.bioCard.eyebrow}</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-[#27272A] bg-[#09090B]/90 py-1 pr-3 pl-1">
+                <img
+                  src={resolveAssetUrl(siteConfig.media.avatar)}
+                  alt={siteConfig.fullName}
+                  className="h-6 w-6 rounded-full object-cover object-top"
+                />
+                <span className="font-mono text-[11px] text-zinc-300">@moondgame</span>
+              </div>
             </div>
 
-            <h3 className="mt-4 text-xl font-semibold leading-snug text-zinc-100 sm:text-2xl">
+            <h3 className="relative z-10 mt-4 text-xl font-semibold leading-snug text-zinc-100 sm:text-2xl">
               {aboutData.bioCard.headline}
             </h3>
 
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+            <div className="relative z-10 mt-4 space-y-3 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
               {aboutData.bioCard.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="relative z-10 mt-6 flex flex-wrap gap-2">
               {aboutData.bioCard.tags.map((tag) => (
                 <span
                   key={tag}
