@@ -6,39 +6,140 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1031 >>
+<< /Length 4413 >>
 stream
-BT /F1 18 Tf 50 750 Td (Moond - Curriculum Vitae) Tj
-0 -28 Td /F1 11 Tf (Software Engineer, Game & Full-Stack Developer) Tj
-0 -24 Td (Email: moondgame1@gmail.com | GitHub: github.com/moondgame) Tj
-0 -16 Td (Location: Lombok, Indonesia \(WITA / UTC+8\)) Tj
-0 -30 Td /F1 13 Tf (Selected Projects) Tj
-0 -20 Td /F1 10 Tf (- Blox Blast Mini: Block puzzle game for Web, Offline PWA, and Android APK) Tj
-0 -16 Td (- Pita & Petal: Interactive 2D bouquet designer with React 19, Konva, Zustand & IndexedDB) Tj
-0 -16 Td (- Jadwal Kuliah Realtime: Student schedule PWA synced with Firebase Firestore & .ICS export) Tj
-0 -16 Td (- Retrolens \(trenn\): Python + OpenCV + MediaPipe hand-tracking webcam filter prototype) Tj
-0 -30 Td /F1 13 Tf (Core Technologies) Tj
-0 -20 Td /F1 10 Tf (- Web & App: React, TypeScript, Tailwind CSS, JavaScript, PWA, Firebase, Supabase) Tj
-0 -16 Td (- Game Dev: Browser Game Engines, React-Konva 2D, Roblox Studio \(Luau\), Unity \(C#\)) Tj
-0 -16 Td (- Automation & Vision: Python, OpenCV, MediaPipe, ESP32) Tj ET
+0.11 0.11 0.11 rg
+32 792 531 22 re f
+0.87 0.85 0.85 rg
+32 28 202 748 re f
+0.78 0.76 0.75 rg
+32 626 202 150 re f
+0.25 0.25 0.25 rg
+BT /F1 9 Tf 78 698 Td ([Foto Profil - avatar.jpg]) Tj ET
+0.12 0.12 0.12 rg
+BT /F2 9 Tf 46 602 Td (KONTAK) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 9 Tf 46 584 Td (WA: [Nomor WhatsApp]) Tj
+0 -15 Td (Email: moondgame1@gmail.com) Tj
+0 -15 Td (Web: github.com/moondgame) Tj
+0 -15 Td (Lokasi: Lombok, Indonesia \(WITA\)) Tj ET
+0.11 0.11 0.11 rg
+46 520 174 2 re f
+0.11 0.11 0.11 rg
+BT /F2 11 Tf 46 498 Td (PENDIDIKAN) Tj ET
+0.18 0.18 0.18 rg
+BT /F2 9 Tf 46 479 Td ([Tahun Masuk - Sekarang]) Tj
+0 -13 Td /F1 9 Tf ([Nama Universitas / Kampus]) Tj
+0 -13 Td ([Program Studi / Jurusan]) Tj
+0 -20 Td /F2 9 Tf ([Tahun Masuk - Lulus]) Tj
+0 -13 Td /F1 9 Tf ([Nama SMA / SMK]) Tj
+0 -13 Td ([Jurusan]) Tj ET
+0.4 0.4 0.4 RG 0.8 w 46 396 m 220 396 l S
+0.11 0.11 0.11 rg
+BT /F2 11 Tf 46 374 Td (KEMAMPUAN) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 8.5 Tf 46 356 Td (- Game Dev: Browser Engines,) Tj
+0 -12 Td (  React-Konva 2D, Roblox \(Luau\),) Tj
+0 -12 Td (  Unity \(C#\)) Tj
+0 -15 Td (- Web & App: React, TypeScript,) Tj
+0 -12 Td (  JS, Tailwind CSS, PWA, APK) Tj
+0 -15 Td (- Backend: Firebase, Supabase,) Tj
+0 -12 Td (  Zustand, IndexedDB) Tj
+0 -15 Td (- 3D & UI: 3D Modeling, Asset) Tj
+0 -12 Td (  Design, UI/UX & Prototyping) Tj
+0 -15 Td (- Vision & IoT: Python, OpenCV,) Tj
+0 -12 Td (  MediaPipe, ESP32) Tj ET
+0.4 0.4 0.4 RG 0.8 w 46 184 m 220 184 l S
+1 1 1 rg 46 50 174 118 re f
+0.5 0.5 0.5 RG 0.8 w 46 50 174 118 re S
+0.92 0.92 0.92 rg 96 86 74 70 re f
+0.2 0.2 0.2 RG 0.7 w 96 86 74 70 re S
+0.2 0.2 0.2 rg
+BT /F1 8 Tf 106 118 Td ([QR Web.png]) Tj ET
+BT /F2 8.5 Tf 92 68 Td (PORTOFOLIO & WEB) Tj
+-4 -11 Td /F1 7.5 Tf (Pindai QR untuk lihat karya) Tj ET
+0.11 0.11 0.11 rg
+BT /F2 30 Tf 256 734 Td (MOOND) Tj ET
+0.35 0.35 0.35 rg
+BT /F1 9.5 Tf 256 714 Td ([Nama Lengkap Anda]) Tj ET
+0.11 0.11 0.11 rg
+256 676 4 28 re f
+BT /F2 9.5 Tf 267 694 Td (GAME, WEB & APP DEVELOPER) Tj
+0 -13 Td (3D & UI DESIGNER) Tj ET
+0.15 0.15 0.15 RG 1 w 256 656 m 560 656 l S
+0.11 0.11 0.11 rg
+BT /F2 11.5 Tf 256 632 Td (PROFIL) Tj ET
+0.18 0.18 0.18 rg
+BT /F1 9.5 Tf 256 612 Td (Pengembang dan desainer multidisiplin yang berfokus pada) Tj
+0 -14 Td (pengembangan game interaktif, aplikasi web dan mobile) Tj
+0 -14 Td (responsif, aset serta desain 3D, desain UI/UX, dan) Tj
+0 -14 Td (prototipe computer vision. Terbiasa menggabungkan logika) Tj
+0 -14 Td (pemrograman dengan komposisi visual yang bersih untuk) Tj
+0 -14 Td (menghasilkan produk digital siap pakai.) Tj ET
+0.15 0.15 0.15 RG 1 w 256 520 m 560 520 l S
+0.11 0.11 0.11 rg
+BT /F2 11.5 Tf 256 498 Td (PROYEK PILIHAN) Tj ET
+0.15 0.15 0.15 rg
+BT /F2 9.5 Tf 256 476 Td (Blox Blast Mini) Tj
+0 -13 Td /F1 8.5 Tf (Game Developer - Web, Offline PWA & Android APK) Tj
+0 -13 Td /F1 9 Tf (- Game block puzzle responsif dengan mode offline PWA) Tj
+0 -12 Td (  dan dukungan paket APK Android.) Tj
+0 -22 Td /F2 9.5 Tf (Pita & Petal) Tj
+0 -13 Td /F1 8.5 Tf (Web App & UI Designer - React 19, Konva, Zustand & IndexedDB) Tj
+0 -13 Td /F1 9 Tf (- Aplikasi desainer buket 2D interaktif dengan penyimpanan) Tj
+0 -12 Td (  lokal IndexedDB dan state Zustand.) Tj
+0 -22 Td /F2 9.5 Tf (Jadwal Kuliah Realtime) Tj
+0 -13 Td /F1 8.5 Tf (Full-Stack Web Developer - PWA, Firebase Firestore & .ICS) Tj
+0 -13 Td /F1 9 Tf (- Aplikasi jadwal kuliah tersinkronisasi real-time dengan) Tj
+0 -12 Td (  Firestore serta fitur ekspor kalender .ICS.) Tj
+0 -22 Td /F2 9.5 Tf (Retrolens \(trenn\)) Tj
+0 -13 Td /F1 8.5 Tf (Computer Vision Developer - Python, OpenCV & MediaPipe) Tj
+0 -13 Td /F1 9 Tf (- Prototipe filter webcam berbasis pelacakan tangan) Tj
+0 -12 Td (  \(hand-tracking\) secara real-time.) Tj ET
+0.15 0.15 0.15 RG 1 w 256 218 m 560 218 l S
+0.11 0.11 0.11 rg
+BT /F2 11.5 Tf 256 196 Td (DATA DIRI & TAMBAHAN) Tj ET
+0.18 0.18 0.18 rg
+BT /F2 9 Tf 256 174 Td (Tempat, Tgl Lahir) Tj
+0 -16 Td (Domisili) Tj
+0 -16 Td (Bahasa) Tj
+0 -16 Td (Pengalaman Kerja) Tj
+0 -16 Td (Sertifikasi) Tj
+0 -16 Td (Status) Tj ET
+BT /F2 9 Tf 344 174 Td (:) Tj
+0 -16 Td (:) Tj
+0 -16 Td (:) Tj
+0 -16 Td (:) Tj
+0 -16 Td (:) Tj
+0 -16 Td (:) Tj ET
+BT /F1 9 Tf 356 174 Td ([Kota, DD Bulan YYYY]) Tj
+0 -16 Td (Lombok, Nusa Tenggara Barat) Tj
+0 -16 Td (Indonesia \(Aktif\), [Inggris / Lainnya]) Tj
+0 -16 Td ([Nama Perusahaan / Freelance & Tahun]) Tj
+0 -16 Td ([Nama Sertifikat / Penghargaan]) Tj
+0 -16 Td (Terbuka untuk kolaborasi & freelance) Tj ET
 endstream
 endobj
 5 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
 xref
-0 6
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
-0000000241 00000 n 
-0000001324 00000 n 
+0000000251 00000 n 
+0000004716 00000 n 
+0000004786 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 7 /Root 1 0 R >>
 startxref
-1394
+4861
 %%EOF
