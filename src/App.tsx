@@ -1,16 +1,20 @@
 import { useCallback, useState } from 'react'
+import { AboutSection } from './components/AboutSection'
 import { AmbientBackground } from './components/AmbientBackground'
-import { BentoSection } from './components/BentoSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 import { HeroSection } from './components/HeroSection'
 import { Navbar } from './components/Navbar'
+import { ProjectModal } from './components/ProjectModal'
 import { ProjectsSection } from './components/ProjectsSection'
+import { TechStackSection } from './components/TechStackSection'
 import { ToastContainer, type ToastMessage } from './components/ToastContainer'
 import { siteConfig } from './data/profile'
+import type { ProjectItem } from './data/projects'
 
 export function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([])
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((item) => item.id !== id))
@@ -41,11 +45,16 @@ export function App() {
       <Navbar onDownloadCv={handleDownloadCv} />
       <main>
         <HeroSection />
-        <BentoSection />
-        <ProjectsSection />
+        <ProjectsSection
+          selectedProject={selectedProject}
+          onSelectProject={setSelectedProject}
+        />
+        <AboutSection />
+        <TechStackSection onInspectProject={setSelectedProject} />
         <ContactSection onNotify={pushToast} />
       </main>
       <Footer />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   )

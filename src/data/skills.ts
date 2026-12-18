@@ -4,6 +4,8 @@ export interface SkillItem {
   name: string
   categoryTag: string
   detail: string
+  projectIds: string[]
+  status?: 'Production' | 'Prototype' | 'Learning'
 }
 
 export interface SkillCategory {
@@ -15,108 +17,124 @@ export interface SkillCategory {
 }
 
 export const techStackMeta = {
-  eyebrow: 'INTERACTIVE TECH STACK',
-  title: 'Core Engineering Matrix',
-  helperText: 'Select any badge to inspect production usage & focus.',
+  eyebrow: '03 // TECH STACK & PROOF OF USE',
+  title: 'Technologies connected to real projects.',
+  helperText: 'Click any technology badge to inspect where and how it is used.',
 }
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'game-dev',
-    title: 'Game Dev',
-    subtitle: '3D worlds, netcode & real-time shaders',
+    id: 'web-mobile',
+    title: 'Web & App',
+    subtitle: 'Interfaces, state management, and real-time data',
     accent: 'cyan',
     skills: [
       {
-        name: 'Lua / Luau',
-        categoryTag: 'SCRIPTING',
-        detail: 'Strict-typed Luau modules, Parallel Actor scheduling, and memory-safe ECS loops.',
+        name: 'React & TypeScript',
+        categoryTag: 'FRONTEND',
+        status: 'Production',
+        detail: 'Used to build Pita & Petal (2D Konva editor), Pasarku storefront, and this portfolio.',
+        projectIds: ['pita-and-petal', 'pasarku'],
       },
       {
-        name: 'Roblox Studio',
-        categoryTag: 'ENGINE',
-        detail: 'Server-authoritative combat, Knit/ProfileService persistence, and Rojo CI workflows.',
+        name: 'JavaScript & PWA',
+        categoryTag: 'WEB / OFFLINE',
+        status: 'Production',
+        detail: 'Powers Blox Blast Mini offline Service Worker and Jadwal Kuliah real-time web app.',
+        projectIds: ['blox-blast', 'web-jadwal-v3', 'linktree-moond'],
       },
       {
-        name: 'Unity C#',
-        categoryTag: 'ENGINE',
-        detail: 'URP custom render passes, procedural mesh generation, and Burst/Jobs optimization.',
+        name: 'Tailwind CSS',
+        categoryTag: 'STYLING',
+        status: 'Production',
+        detail: 'Used for responsive layouts and design systems in Pita & Petal and this portfolio.',
+        projectIds: ['pita-and-petal'],
       },
       {
-        name: 'Blender 3D',
-        categoryTag: '3D PIPELINE',
-        detail: 'Low-poly modular kitbashing, UV atlasing, and PBR material baking for real-time engines.',
+        name: 'Firebase Firestore',
+        categoryTag: 'REALTIME DB',
+        status: 'Production',
+        detail: 'Streams live class schedule updates via onSnapshot in Jadwal Kuliah Realtime.',
+        projectIds: ['web-jadwal-v3'],
       },
       {
-        name: 'HLSL / Shaders',
-        categoryTag: 'GRAPHICS',
-        detail: 'Custom stylized water, triplanar terrain blending, and GPU-instanced foliage.',
+        name: 'Supabase',
+        categoryTag: 'BACKEND',
+        status: 'Production',
+        detail: 'Handles online leaderboard and account persistence in Blox Blast Mini.',
+        projectIds: ['blox-blast'],
+      },
+      {
+        name: 'Next.js / Flutter / Kotlin / FastAPI',
+        categoryTag: 'FULL-STACK',
+        status: 'Prototype',
+        detail: 'Used in internal prototypes and mobile/API learning builds; public demos coming soon.',
+        projectIds: [],
       },
     ],
   },
   {
-    id: 'web-mobile',
-    title: 'Web & Mobile',
-    subtitle: 'Full-stack cloud platforms & native clients',
+    id: 'game-dev',
+    title: 'Game Dev',
+    subtitle: 'Puzzle mechanics, 2D canvas, and 3D engines',
     accent: 'indigo',
     skills: [
       {
-        name: 'React',
-        categoryTag: 'FRONTEND',
-        detail: 'Concurrent UI architecture, custom hooks, and 60fps Framer Motion micro-interactions.',
+        name: 'Browser Game Engines',
+        categoryTag: 'WEB GAME',
+        status: 'Production',
+        detail: 'Built Blox Blast Mini with grid placement, line-clear rules, audio, and Android APK packaging.',
+        projectIds: ['blox-blast'],
       },
       {
-        name: 'Next.js',
-        categoryTag: 'FULLSTACK',
-        detail: 'App Router, Server Actions, edge caching, and SEO-optimized interactive web apps.',
+        name: 'React-Konva (2D Canvas)',
+        categoryTag: 'INTERACTIVE 2D',
+        status: 'Production',
+        detail: 'Powers drag, scale, and layer composition in the Pita & Petal bouquet designer.',
+        projectIds: ['pita-and-petal'],
       },
       {
-        name: 'Flutter',
-        categoryTag: 'MOBILE',
-        detail: 'Cross-platform iOS/Android field tools with smooth custom painters and local SQLite.',
+        name: 'Roblox Studio (Luau)',
+        categoryTag: '3D ENGINE',
+        status: 'Prototype',
+        detail: 'Developing gameplay scripts, combat hitboxes, and UI systems in Roblox Studio.',
+        projectIds: [],
       },
       {
-        name: 'Kotlin',
-        categoryTag: 'ANDROID',
-        detail: 'Native BLE hardware communication, background foreground services, and Jetpack Compose.',
-      },
-      {
-        name: 'FastAPI',
-        categoryTag: 'BACKEND',
-        detail: 'High-concurrency async Python APIs, WebSocket telemetry streams, and Pydantic schemas.',
-      },
-      {
-        name: 'Supabase',
-        categoryTag: 'DATABASE',
-        detail: 'PostgreSQL row-level security, Realtime channels, Edge Functions, and Auth flows.',
+        name: 'Unity (C#)',
+        categoryTag: '3D ENGINE',
+        status: 'Prototype',
+        detail: 'Prototyping 3D level layouts, shaders, and physics-based mechanics in Unity.',
+        projectIds: [],
       },
     ],
   },
   {
     id: 'automation-hardware',
     title: 'Automation / Hardware',
-    subtitle: 'Computer vision pipelines & embedded IoT',
+    subtitle: 'Computer vision and embedded prototypes',
     accent: 'cyan',
     skills: [
       {
         name: 'Python',
-        categoryTag: 'AUTOMATION',
-        detail: 'Async orchestration scripts, ETL pipelines, and automated build/asset validators.',
+        categoryTag: 'SCRIPTING',
+        status: 'Prototype',
+        detail: 'Core runtime for the Retrolens webcam filter and hand-tracking application.',
+        projectIds: ['retrolens-trenn'],
       },
       {
-        name: 'OpenCV',
-        categoryTag: 'VISION',
-        detail: 'Real-time defect inspection, ArUco spatial calibration, and multi-camera tracking.',
+        name: 'OpenCV & MediaPipe',
+        categoryTag: 'COMPUTER VISION',
+        status: 'Prototype',
+        detail: 'Tracks hand landmarks and renders 11 real-time visual portal filters in Retrolens.',
+        projectIds: ['retrolens-trenn'],
       },
       {
         name: 'ESP32',
         categoryTag: 'EMBEDDED',
-        detail: 'ESP32-S3 firmware with FreeRTOS, MQTT TLS telemetry, BLE mesh, and OTA updates.',
-      },
-      {
-        name: 'MQTT / Serial',
-        categoryTag: 'PROTOCOLS',
-        detail: 'Low-latency bi-directional hardware control bridges and binary packet framing.',
+        status: 'Learning',
+        detail: 'Experimenting with sensor telemetry, Wi-Fi/MQTT messaging, and small IoT prototypes.',
+        projectIds: [],
       },
     ],
   },

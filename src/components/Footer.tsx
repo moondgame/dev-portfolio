@@ -11,7 +11,7 @@ export function Footer() {
             <Terminal className="h-4 w-4 text-[#06B6D4]" />
             <span>{siteConfig.brandName}</span>
           </div>
-          <p className="mt-1.5 text-xs text-zinc-500">{contactData.footer.tagline}</p>
+          <p className="mt-1.5 text-xs text-zinc-400">{contactData.footer.tagline}</p>
         </div>
 
         <nav className="flex flex-wrap gap-5" aria-label="Footer navigation">
@@ -19,14 +19,14 @@ export function Footer() {
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+              className="text-xs font-medium text-zinc-300 transition-colors hover:text-[#06B6D4]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <p className="font-mono text-xs text-zinc-500">{contactData.footer.copyright}</p>
+        <p className="font-mono text-xs text-zinc-400">{contactData.footer.copyright}</p>
       </div>
     </footer>
   )

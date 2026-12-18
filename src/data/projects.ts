@@ -11,19 +11,25 @@ export interface ProjectMetric {
   value: string
 }
 
+export interface ProjectScreenshot {
+  src: string
+  caption: string
+}
+
 export interface ProjectItem {
   id: string
   title: string
   category: Exclude<ProjectCategory, 'All'>
+  featured?: boolean
+  status: 'Live' | 'Prototype'
   year: string
   tagline: string
   description: string
   thumbnail: string
-  /** Optional MP4/WebM URL for interactive hover/modal video preview */
-  videoUrl?: string
+  screenshots: ProjectScreenshot[]
   technologies: string[]
-  liveUrl: string
-  liveLabel: 'Play Demo' | 'Live Demo'
+  liveUrl?: string
+  liveLabel?: 'Play Game' | 'Live Demo'
   sourceUrl: string
   metrics: ProjectMetric[]
   features: string[]
@@ -45,45 +51,60 @@ export const projects: ProjectItem[] = [
     id: 'blox-blast',
     title: 'Blox Blast Mini',
     category: 'Game Dev',
+    featured: true,
+    status: 'Live',
     year: '2026',
-    tagline: 'Block puzzle game for Web, Offline PWA, and Android APK',
+    tagline: 'Block puzzle game for Web, Offline PWA, and Android',
     description:
-      'Modular block-puzzle game built with vanilla JavaScript, offline Service Worker caching, bilingual ID/EN localization, and Supabase online leaderboard integration.',
-    thumbnail: '/projects/blox-blast.svg',
-    videoUrl: '/media/blox-blast-preview.webm',
+      'A playable block-puzzle game built with modular vanilla JavaScript. Supports offline play via Service Worker, bilingual ID/EN localization, and online leaderboards backed by Supabase.',
+    thumbnail: '/screenshots/blox-blast-play.png',
+    screenshots: [
+      {
+        src: '/screenshots/blox-blast-play.png',
+        caption: 'Classic 8x8 puzzle board with powerups (Bomb, Shuffle, Undo)',
+      },
+      {
+        src: '/screenshots/blox-blast-menu.png',
+        caption: 'Main menu with score tracking, leaderboard, and settings',
+      },
+      {
+        src: '/screenshots/blox-blast-feature.png',
+        caption: 'Play Store feature banner asset from the Android release folder',
+      },
+    ],
     technologies: ['JavaScript', 'PWA / Service Worker', 'Supabase', 'Android', 'Web Audio'],
     liveUrl: 'https://moondgame.github.io/blox-blast/',
-    liveLabel: 'Play Demo',
+    liveLabel: 'Play Game',
     sourceUrl: 'https://github.com/moondgame/blox-blast',
     metrics: [
-      { label: 'Platform', value: 'Web + APK' },
-      { label: 'Offline Mode', value: 'PWA Ready' },
+      { label: 'Targets', value: 'Web + APK' },
+      { label: 'Offline', value: 'PWA Enabled' },
       { label: 'Languages', value: 'ID / EN' },
     ],
     features: [
-      'Modular game engine splitting board logic, HUD, effects, powerups, levels, and move validation.',
-      'Offline-capable Progressive Web App via sw.js and manifest.json alongside an Android project build.',
-      'Signed local save validation (security.js) paired with Supabase SQL leaderboard & online config.',
-      'Built-in audio synthesizer, haptics, skins, and bilingual Indonesian/English translation layer.',
+      'Modular codebase separating board rules, HUD, sound effects, powerups, and game modes.',
+      'Offline support using sw.js and manifest.json, plus an Android wrapper inside the repo.',
+      'Local save validation paired with optional Supabase leaderboard and account sync.',
+      'Includes Classic, Level, Daily, and Timed modes with synthesized sound effects.',
     ],
     architecture: {
       summary:
-        'Layered browser-first game architecture separating pure board state, UI rendering, save security, and optional Supabase online sync.',
+        'Browser-first modular JavaScript structure keeping game state, UI rendering, save protection, and Supabase sync clearly separated.',
       layers: [
         {
-          name: 'Core Board & Rules',
-          stack: 'board.js + moves.js + config.js',
-          detail: 'Handles grid placement, line clears, level progression, and block definitions.',
+          name: 'Board & Game Rules',
+          stack: 'board.js + moves.js + modes.js',
+          detail: 'Manages grid placement, line clears, mode rules, and combo scoring.',
         },
         {
-          name: 'State & Save Security',
+          name: 'State & Local Storage',
           stack: 'state.js + storage.js + security.js',
-          detail: 'Persists player progress locally with signature verification against tampering.',
+          detail: 'Saves progress locally with lightweight signature checks.',
         },
         {
-          name: 'Offline & Cloud Sync',
+          name: 'Offline & Leaderboard Sync',
           stack: 'sw.js + Supabase SQL',
-          detail: 'Serves assets offline as a PWA while syncing online scores via Supabase.',
+          detail: 'Caches game assets for offline play and syncs high scores online.',
         },
       ],
     },
@@ -92,133 +113,54 @@ export const projects: ProjectItem[] = [
     id: 'pita-and-petal',
     title: 'Pita & Petal',
     category: 'Web & App',
+    featured: true,
+    status: 'Live',
     year: '2026',
-    tagline: 'Interactive 2D bouquet designer built with React-Konva',
+    tagline: 'Interactive 2D bouquet designer powered by React-Konva',
     description:
-      'Interactive web studio for designing custom flower bouquets on a 2D canvas with transform physics, persistent IndexedDB storage, and Zustand state stores.',
-    thumbnail: '/projects/pita-petal.svg',
-    videoUrl: '/media/pita-petal-preview.webm',
-    technologies: ['React 19', 'TypeScript', 'React-Konva', 'Zustand', 'Tailwind CSS'],
-    liveUrl: 'https://github.com/moondgame/Pita-and-Petal',
-    liveLabel: 'Live Demo',
+      'An interactive web studio for composing custom flower bouquets on a 2D canvas. Built with React 19, TypeScript, React-Konva, Zustand stores, and IndexedDB persistence.',
+    thumbnail: '/screenshots/pita-petal-2.png',
+    screenshots: [
+      {
+        src: '/screenshots/pita-petal-2.png',
+        caption: '2D Bouquet Designer stage with materials library, layers, and live pricing',
+      },
+      {
+        src: '/screenshots/pita-petal-1.png',
+        caption: 'Landing page with template explorer and catalog navigation',
+      },
+    ],
+    technologies: ['React', 'TypeScript', 'React-Konva', 'Zustand', 'Tailwind CSS'],
     sourceUrl: 'https://github.com/moondgame/Pita-and-Petal',
     metrics: [
-      { label: 'Canvas Engine', value: 'Konva 2D' },
-      { label: 'State Store', value: 'Zustand' },
-      { label: 'Local Storage', value: 'IndexedDB' },
+      { label: 'Canvas', value: 'Konva 2D' },
+      { label: 'State', value: 'Zustand' },
+      { label: 'Storage', value: 'IndexedDB' },
     ],
     features: [
-      '2D interactive canvas editor powered by Konva & React-Konva with transform manipulation.',
-      'Multi-store Zustand state management separating app, catalog, and editor state cleanly.',
-      'Client-side IndexedDB (idb) persistence for saving custom bouquet designs locally.',
-      'Deep-linkable templates via React Router paired with Framer Motion micro-interactions.',
+      'Interactive 2D canvas where users place, resize, rotate, and layer wrapping papers and blooms.',
+      'Real-time material cost calculation and WhatsApp order summary integration.',
+      'Multi-store Zustand architecture separating catalog, editor stage, and app state.',
+      'Offline design saving in the browser via IndexedDB (idb) and PNG export.',
     ],
     architecture: {
       summary:
-        'Type-safe Vite + React 19 single-page editor combining declarative React UI with a GPU-accelerated Konva 2D stage.',
+        'Type-safe React 19 + Vite single-page app combining a React UI shell with an interactive Konva 2D canvas.',
       layers: [
         {
-          name: 'Interactive 2D Stage',
+          name: '2D Canvas Stage',
           stack: 'React-Konva + use-image',
-          detail: 'Renders layered stems, ribbons, and transforms with smooth pointer manipulation.',
+          detail: 'Handles drag-and-drop placement, transforms, zoom controls, and PNG export.',
         },
         {
-          name: 'Modular State Layer',
-          stack: 'Zustand (App / Catalog / Editor)',
-          detail: 'Coordinates selection, undoable canvas actions, and catalog filtering.',
+          name: 'State Management',
+          stack: 'Zustand Stores',
+          detail: 'Synchronizes selected objects, layer order, and material price totals.',
         },
         {
-          name: 'Persistence & Routing',
+          name: 'Local Persistence',
           stack: 'IndexedDB (idb) + React Router',
-          detail: 'Stores user creations offline in the browser and supports template deep links.',
-        },
-      ],
-    },
-  },
-  {
-    id: 'retrolens-trenn',
-    title: 'Retrolens (trenn)',
-    category: 'Automation',
-    year: '2026',
-    tagline: 'Real-time webcam hand-tracking filter & portal app',
-    description:
-      'Interactive computer vision camera pipeline using Python, OpenCV, and MediaPipe hand landmarks to create finger-controlled visual portals with 11 real-time filters.',
-    thumbnail: '/projects/retrolens-cv.svg',
-    videoUrl: '/media/retrolens-preview.webm',
-    technologies: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'TFLite'],
-    liveUrl: 'https://github.com/moondgame/trenn',
-    liveLabel: 'Live Demo',
-    sourceUrl: 'https://github.com/moondgame/trenn',
-    metrics: [
-      { label: 'Vision Model', value: 'MediaPipe' },
-      { label: 'Filter Modes', value: '11 Effects' },
-      { label: 'Input Source', value: 'Live Webcam' },
-    ],
-    features: [
-      'Real-time hand landmark detection using MediaPipe hand_landmarker.task model.',
-      'Interactive finger-drawn portal region applying live shader-like OpenCV image effects.',
-      'Includes 11 visual modes: Mono, Dual-Tone, Pixelate, Invert, Sepia, Blur, Thermal, Sketch, Glitch, Neon, and Galaxy.',
-      'On-device selfie segmentation support via bundled selfie_segmenter.tflite model.',
-    ],
-    architecture: {
-      summary:
-        'Local Python computer-vision loop pairing MediaPipe inference models with vectorized OpenCV and NumPy frame compositing.',
-      layers: [
-        {
-          name: 'Camera Frame Pipeline',
-          stack: 'OpenCV VideoCapture',
-          detail: 'Captures and normalizes live webcam frames with minimal per-frame latency.',
-        },
-        {
-          name: 'Hand & Mask Inference',
-          stack: 'MediaPipe HandLandmarker + TFLite',
-          detail: 'Tracks finger coordinates to dynamically shape and move the portal region.',
-        },
-        {
-          name: 'Effect Compositor',
-          stack: 'NumPy + OpenCV Filters',
-          detail: 'Applies selected retro/glitch/thermal filters strictly inside the tracked portal.',
-        },
-      ],
-    },
-  },
-  {
-    id: 'pasarku',
-    title: 'Pasarku',
-    category: 'Web & App',
-    year: '2026',
-    tagline: 'Modern React + Vite marketplace web application',
-    description:
-      'Responsive storefront and marketplace web application built with React and Vite, deployed live on Vercel for fast browsing and product discovery.',
-    thumbnail: '/projects/pasarku.svg',
-    videoUrl: '/media/pasarku-preview.webm',
-    technologies: ['React', 'Vite', 'JavaScript', 'CSS', 'Vercel'],
-    liveUrl: 'https://pasarku-six.vercel.app',
-    liveLabel: 'Live Demo',
-    sourceUrl: 'https://github.com/moondgame/pasarku',
-    metrics: [
-      { label: 'Bundler', value: 'Vite' },
-      { label: 'Hosting', value: 'Vercel' },
-      { label: 'Frontend', value: 'React' },
-    ],
-    features: [
-      'Component-driven React UI bundled with Vite for fast startup and optimized production assets.',
-      'Responsive product browsing experience deployed to Vercel production hosting.',
-      'Clean static asset pipeline and ESLint-verified codebase.',
-    ],
-    architecture: {
-      summary:
-        'Streamlined React + Vite client application built for fast static edge delivery on Vercel.',
-      layers: [
-        {
-          name: 'UI Component Layer',
-          stack: 'React + Hooks',
-          detail: 'Manages catalog presentation, interactive filtering, and responsive layout.',
-        },
-        {
-          name: 'Build & Edge Delivery',
-          stack: 'Vite + Vercel CDN',
-          detail: 'Produces hashed production chunks served globally over Vercel edge network.',
+          detail: 'Saves custom bouquet drafts locally and routes between templates and editor.',
         },
       ],
     },
@@ -227,45 +169,159 @@ export const projects: ProjectItem[] = [
     id: 'web-jadwal-v3',
     title: 'Jadwal Kuliah Realtime',
     category: 'Web & App',
+    featured: true,
+    status: 'Live',
     year: '2026',
-    tagline: 'Realtime student schedule PWA synced with Firebase Firestore',
+    tagline: 'Public student class schedule synced live with Firebase Firestore',
     description:
-      'Public university schedule web app powered by Firebase Firestore onSnapshot listeners, featuring today highlighting, .ics calendar export, print mode, and PWA support.',
-    thumbnail: '/projects/web-jadwal.svg',
-    videoUrl: '/media/web-jadwal-preview.webm',
+      'A fast, installable student schedule web app that updates automatically from Firebase Firestore. Includes today-only filtering, .ics calendar export, and a print-ready layout.',
+    thumbnail: '/screenshots/web-jadwal-2.png',
+    screenshots: [
+      {
+        src: '/screenshots/web-jadwal-2.png',
+        caption: 'Live Informatics class schedule with .ICS export and today filter',
+      },
+      {
+        src: '/screenshots/web-jadwal-1.png',
+        caption: 'Department selector synced with the admin portal',
+      },
+    ],
     technologies: ['JavaScript', 'Firebase Firestore', 'PWA', 'HTML/CSS', 'ICS Export'],
     liveUrl: 'https://moondgame.github.io/web-jadwal-v3/',
     liveLabel: 'Live Demo',
     sourceUrl: 'https://github.com/moondgame/web-jadwal-v3',
     metrics: [
-      { label: 'Sync', value: 'Firestore Live' },
+      { label: 'Sync', value: 'Firestore' },
       { label: 'Calendar', value: '.ICS Export' },
       { label: 'Hosting', value: 'GitHub Pages' },
     ],
     features: [
-      'Real-time schedule updates powered by Firebase Firestore onSnapshot subscriptions.',
-      'Automatic current-day class highlighting for quick daily lookup.',
-      'One-click .ics calendar file export and print-ready layout for offline reference.',
-      'Installable PWA manifest with dedicated companion admin portal (admin-jadwal-v2).',
+      'Real-time schedule updates powered by Firebase Firestore onSnapshot listeners.',
+      'One-click .ics calendar file export so students can import classes into their phone calendar.',
+      'Today-only toggle, light/dark theme switch, and clean print styling.',
+      'Separated public reader app paired with a dedicated admin portal (admin-jadwal-v2).',
     ],
     architecture: {
       summary:
-        'Decoupled public reader and admin writer architecture backed by Firebase Firestore real-time document streams.',
+        'Decoupled public read-only client listening to Firebase Firestore documents updated from a separate admin app.',
       layers: [
         {
-          name: 'Realtime Subscriber UI',
+          name: 'Realtime Client UI',
           stack: 'app.js + Firestore onSnapshot',
-          detail: 'Streams schedule changes live without manual page reloads.',
+          detail: 'Reflects schedule edits immediately without requiring manual refreshes.',
         },
         {
-          name: 'Calendar & PWA Utilities',
+          name: 'Export & PWA Tools',
           stack: 'ICS Generator + WebManifest',
-          detail: 'Exports classes to external calendar apps and supports mobile home-screen install.',
+          detail: 'Generates standard calendar files and supports mobile home-screen install.',
         },
         {
-          name: 'Cloud Persistence',
+          name: 'Cloud Database',
           stack: 'Firebase Firestore',
-          detail: 'Separates public read-only schedule views from the admin-jadwal-v2 console.',
+          detail: 'Stores structured class schedules separated by department and class.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'pasarku',
+    title: 'Pasarku',
+    category: 'Web & App',
+    featured: false,
+    status: 'Live',
+    year: '2026',
+    tagline: 'Marketplace storefront with multi-seller price comparison',
+    description:
+      'A responsive marketplace prototype built with React and Vite, featuring category filtering, search, and a multi-seller comparison bar deployed live on Vercel.',
+    thumbnail: '/screenshots/pasarku-1.png',
+    screenshots: [
+      {
+        src: '/screenshots/pasarku-1.png',
+        caption: 'Marketplace grid with category filters and seller ratings',
+      },
+      {
+        src: '/screenshots/pasarku-2.png',
+        caption: 'Side-by-side price comparison tray active at the bottom',
+      },
+    ],
+    technologies: ['React', 'Vite', 'JavaScript', 'CSS', 'Vercel'],
+    liveUrl: 'https://pasarku-six.vercel.app',
+    liveLabel: 'Live Demo',
+    sourceUrl: 'https://github.com/moondgame/pasarku',
+    metrics: [
+      { label: 'Stack', value: 'React + Vite' },
+      { label: 'Hosting', value: 'Vercel' },
+      { label: 'Feature', value: 'Price Compare' },
+    ],
+    features: [
+      'Category filtering, keyword search, and sorting by popularity or price.',
+      'Multi-seller comparison tray allowing shoppers to compare up to 3 listings.',
+      'Fast static delivery deployed on Vercel.',
+    ],
+    architecture: {
+      summary:
+        'Clean React + Vite frontend prototype structured around reusable product cards and client-side filtering.',
+      layers: [
+        {
+          name: 'Storefront Components',
+          stack: 'React + Hooks',
+          detail: 'Handles search, category tabs, comparison tray state, and product cards.',
+        },
+        {
+          name: 'Build & Hosting',
+          stack: 'Vite + Vercel',
+          detail: 'Bundles static assets for fast global delivery.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'retrolens-trenn',
+    title: 'Retrolens (trenn)',
+    category: 'Automation',
+    featured: false,
+    status: 'Prototype',
+    year: '2026',
+    tagline: 'Python webcam hand-tracking filter & portal prototype',
+    description:
+      'A desktop computer-vision prototype in Python using OpenCV and MediaPipe hand landmarks to draw a finger-controlled portal with 11 real-time visual filters.',
+    thumbnail: '/projects/retrolens-cv.svg',
+    screenshots: [
+      {
+        src: '/projects/retrolens-cv.svg',
+        caption: 'Architecture preview: MediaPipe hand landmarks driving OpenCV portal filters',
+      },
+    ],
+    technologies: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'TFLite'],
+    sourceUrl: 'https://github.com/moondgame/trenn',
+    metrics: [
+      { label: 'Tracking', value: 'MediaPipe' },
+      { label: 'Filters', value: '11 Modes' },
+      { label: 'Stage', value: 'Prototype' },
+    ],
+    features: [
+      'Tracks hand coordinates via MediaPipe hand_landmarker.task on a live webcam stream.',
+      'Applies 11 real-time image effects inside the finger portal: Mono, Dual-Tone, Pixelate, Invert, Sepia, Blur, Thermal, Sketch, Glitch, Neon, and Galaxy.',
+      'Includes bundled selfie_segmenter.tflite model for background masking experiments.',
+    ],
+    architecture: {
+      summary:
+        'Local Python computer-vision script pairing MediaPipe inference with OpenCV and NumPy frame compositing.',
+      layers: [
+        {
+          name: 'Webcam Capture',
+          stack: 'OpenCV VideoCapture',
+          detail: 'Reads and flips live webcam frames for interactive display.',
+        },
+        {
+          name: 'Landmark & Mask Inference',
+          stack: 'MediaPipe + TFLite',
+          detail: 'Detects fingertip coordinates to size and position the filter portal.',
+        },
+        {
+          name: 'Filter Compositing',
+          stack: 'NumPy + OpenCV',
+          detail: 'Applies the selected visual effect inside the tracked region.',
         },
       ],
     },
@@ -274,39 +330,50 @@ export const projects: ProjectItem[] = [
     id: 'linktree-moond',
     title: 'Linktree Moond',
     category: 'Web & App',
+    featured: false,
+    status: 'Live',
     year: '2026',
-    tagline: 'Custom lightweight bio-link hub hosted on GitHub Pages',
+    tagline: 'Lightweight personal bio-link page hosted on GitHub Pages',
     description:
-      'Minimalist personal link hub crafted with clean HTML, CSS, and JavaScript, serving as a fast central directory for Moond profiles and social links.',
-    thumbnail: '/projects/linktree-moond.svg',
-    videoUrl: '/media/linktree-preview.webm',
+      'A zero-dependency personal bio-link page built with semantic HTML, CSS, and JavaScript, serving as a central hub for social links, games, and support.',
+    thumbnail: '/screenshots/linktree-1.png',
+    screenshots: [
+      {
+        src: '/screenshots/linktree-1.png',
+        caption: 'Dark gradient bio-link hub with expandable link categories',
+      },
+      {
+        src: '/screenshots/linktree-2.png',
+        caption: 'Expanded view displaying social, game, and Roblox links',
+      },
+    ],
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
     liveUrl: 'https://moondgame.github.io/linktree-moond/',
     liveLabel: 'Live Demo',
     sourceUrl: 'https://github.com/moondgame/linktree-moond',
     metrics: [
-      { label: 'Runtime', value: 'Zero Deps' },
-      { label: 'Load Speed', value: 'Instant' },
+      { label: 'Dependencies', value: 'None' },
       { label: 'Hosting', value: 'GitHub Pages' },
+      { label: 'Status', value: 'Live' },
     ],
     features: [
-      'Zero-dependency static architecture for instant first-paint performance.',
-      'Custom responsive styling and interactive script enhancements without heavy frameworks.',
-      'Published directly on GitHub Pages at moondgame.github.io/linktree-moond.',
+      'Zero external frameworks for instant loading on mobile devices.',
+      'Expandable accordion groups keeping social and game links organized.',
+      'Hosted directly on GitHub Pages.',
     ],
     architecture: {
       summary:
-        'Pure static frontend delivery with custom assets, semantic HTML, and lightweight DOM interactivity.',
+        'Pure static HTML, CSS, and vanilla JavaScript page served directly from GitHub Pages.',
       layers: [
         {
-          name: 'Presentation & Motion',
+          name: 'Layout & Theme',
           stack: 'index.html + style.css',
-          detail: 'Delivers responsive card layout and visual hierarchy with minimal CSS payload.',
+          detail: 'Responsive card layout with neon-accented dark background.',
         },
         {
-          name: 'Client Enhancements',
-          stack: 'script.js + GitHub Pages',
-          detail: 'Handles interactive behaviors and static edge delivery via GitHub Pages.',
+          name: 'Accordion Controls',
+          stack: 'script.js',
+          detail: 'Handles toggle states for expandable link groups.',
         },
       ],
     },

@@ -9,17 +9,21 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 654 >>
+<< /Length 1031 >>
 stream
 BT /F1 18 Tf 50 750 Td (Moond - Curriculum Vitae) Tj
-0 -28 Td /F1 11 Tf (Software Engineer | Game Developer | Full-Stack Builder) Tj
+0 -28 Td /F1 11 Tf (Software Engineer, Game & Full-Stack Developer) Tj
 0 -24 Td (Email: moondgame1@gmail.com | GitHub: github.com/moondgame) Tj
-0 -30 Td /F1 13 Tf (Core Capabilities) Tj
-0 -20 Td /F1 10 Tf (- Game Dev: Luau, Roblox Studio, Unity C#, PWA & Android Web Games) Tj
-0 -16 Td (- Web & Mobile: React, Next.js, TypeScript, Flutter, Kotlin, FastAPI, Supabase) Tj
-0 -16 Td (- Automation & Vision: Python, OpenCV, MediaPipe, ESP32) Tj
-0 -30 Td /F1 13 Tf (Background) Tj
-0 -20 Td /F1 10 Tf (Multidisciplinary builder crafting interactive games, web apps, and computer vision tools.) Tj ET
+0 -16 Td (Location: Lombok, Indonesia \(WITA / UTC+8\)) Tj
+0 -30 Td /F1 13 Tf (Selected Projects) Tj
+0 -20 Td /F1 10 Tf (- Blox Blast Mini: Block puzzle game for Web, Offline PWA, and Android APK) Tj
+0 -16 Td (- Pita & Petal: Interactive 2D bouquet designer with React 19, Konva, Zustand & IndexedDB) Tj
+0 -16 Td (- Jadwal Kuliah Realtime: Student schedule PWA synced with Firebase Firestore & .ICS export) Tj
+0 -16 Td (- Retrolens \(trenn\): Python + OpenCV + MediaPipe hand-tracking webcam filter prototype) Tj
+0 -30 Td /F1 13 Tf (Core Technologies) Tj
+0 -20 Td /F1 10 Tf (- Web & App: React, TypeScript, Tailwind CSS, JavaScript, PWA, Firebase, Supabase) Tj
+0 -16 Td (- Game Dev: Browser Game Engines, React-Konva 2D, Roblox Studio \(Luau\), Unity \(C#\)) Tj
+0 -16 Td (- Automation & Vision: Python, OpenCV, MediaPipe, ESP32) Tj ET
 endstream
 endobj
 5 0 obj
@@ -32,9 +36,9 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000241 00000 n 
-0000000946 00000 n 
+0000001324 00000 n 
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-1016
+1394
 %%EOF
