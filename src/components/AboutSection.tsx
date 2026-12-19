@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Box, Compass } from 'lucide-react'
+import { Tilt3DCard } from './Tilt3DCard'
 import { aboutData, siteConfig } from '../data/profile'
 import { resolveAssetUrl } from '../utils/assets'
 
@@ -34,8 +35,13 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4 }}
-            className="rounded-2xl border border-[#27272A] bg-[#121216]/90 p-6 lg:col-span-7 sm:p-8"
+            className="group lg:col-span-7"
           >
+            <Tilt3DCard
+              maxTilt={3.5}
+              glareOpacity={0.1}
+              className="rounded-2xl border border-[#27272A] bg-[#121216]/90 p-6 transition-colors group-hover:border-[#06B6D4]/50 sm:p-8"
+            >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#06B6D4]">
                 <Compass className="h-4 w-4" />
@@ -72,6 +78,7 @@ export function AboutSection() {
                 </span>
               ))}
             </div>
+            </Tilt3DCard>
           </motion.div>
 
           {/* Right: Verifiable Project Milestones (Clean Left-Accent List) */}

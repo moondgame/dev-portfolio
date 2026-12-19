@@ -40,6 +40,7 @@ export const siteConfig = {
     heroVideo: '/media/hero-ambient.webm',
     heroBackdrop: '/images/hero-backdrop.png',
     avatar: '/images/moond-avatar.png',
+    logo: '/images/moond-logo.png',
   },
   profileCardFacts: [
     { label: 'Focus', value: 'Web Apps & Game Dev' },

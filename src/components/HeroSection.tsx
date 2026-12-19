@@ -9,6 +9,7 @@ import {
 } from 'framer-motion'
 import { ArrowDownRight, ChevronRight, Code2, Cpu, Gamepad2, MapPin } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
+import { Tilt3DCard } from './Tilt3DCard'
 import { siteConfig } from '../data/profile'
 import { resolveAssetUrl } from '../utils/assets'
 
@@ -43,7 +44,7 @@ export function HeroSection() {
     <section
       id="top"
       onMouseMove={handleMouseMove}
-      className="relative isolate overflow-hidden border-b border-[#27272A]/80 pt-14 pb-16 sm:pt-20 sm:pb-24"
+      className="relative isolate overflow-hidden border-b border-[#27272A]/80 pt-28 pb-20 sm:pt-36 sm:pb-28"
     >
       {/* Subtle Background Image / Ambient Video */}
       <div
@@ -54,7 +55,7 @@ export function HeroSection() {
           <img
             src={resolveAssetUrl(siteConfig.media.heroBackdrop)}
             alt=""
-            className="h-full w-full object-cover opacity-30"
+            className="h-full w-full object-cover opacity-25"
           />
         ) : (
           <video
@@ -63,18 +64,18 @@ export function HeroSection() {
             muted
             playsInline
             poster={resolveAssetUrl(siteConfig.media.heroBackdrop)}
-            className="h-full w-full object-cover opacity-30"
+            className="h-full w-full object-cover opacity-25"
           >
             <source src={resolveAssetUrl(siteConfig.media.heroVideo)} type="video/webm" />
           </video>
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/65 via-[#09090B]/50 to-[#09090B]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/60 via-[#09090B]/45 to-[#09090B]" />
       </div>
 
       {/* Subtle Architectural Grid Overlay */}
       <div
         aria-hidden="true"
-        className="bg-architectural-grid pointer-events-none absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
+        className="bg-architectural-grid pointer-events-none absolute inset-0 -z-10 opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
       />
 
       {/* Cursor-following Spotlight */}
@@ -160,22 +161,29 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Profile Card with Real Verifiable Details */}
+          {/* Right Column: Interactive 3D-Tilt Profile Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            className="group lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#121216]/90 p-6 shadow-2xl shadow-black/60 backdrop-blur-xl">
+            <Tilt3DCard
+              maxTilt={8}
+              glareOpacity={0.16}
+              className="overflow-hidden rounded-2xl border border-[#27272A] bg-[#121216]/90 p-6 shadow-2xl shadow-black/70 backdrop-blur-xl transition-colors group-hover:border-[#06B6D4]/50"
+            >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/70 to-transparent"
               />
 
-              {/* Avatar + Name */}
-              <div className="flex items-center gap-4 border-b border-[#27272A] pb-5">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#06B6D4]/40 bg-[#09090B]">
+              {/* Avatar + Moond Logo Emblem */}
+              <div
+                style={{ transform: 'translateZ(26px)' }}
+                className="flex items-center gap-4 border-b border-[#27272A] pb-5"
+              >
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#06B6D4]/45 bg-[#09090B]">
                   <img
                     src={resolveAssetUrl(siteConfig.media.avatar)}
                     alt={`${siteConfig.fullName} avatar`}
@@ -194,10 +202,19 @@ export function HeroSection() {
                     Web Apps, Browser Games &amp; Computer Vision Prototypes.
                   </p>
                 </div>
+
+                <img
+                  src={resolveAssetUrl(siteConfig.media.logo)}
+                  alt="Moond emblem"
+                  className="hidden h-10 w-10 shrink-0 rounded-full border border-[#27272A] bg-[#09090B] object-contain p-1 sm:block"
+                />
               </div>
 
-              {/* Discipline Summary Row */}
-              <div className="mt-4 grid grid-cols-3 gap-2.5">
+              {/* Discipline Summary Row with 3D depth */}
+              <div
+                style={{ transform: 'translateZ(18px)' }}
+                className="mt-4 grid grid-cols-3 gap-2.5"
+              >
                 <div className="rounded-xl border border-[#27272A] bg-[#09090B]/90 p-3 text-center">
                   <Gamepad2 className="mx-auto h-4 w-4 text-[#06B6D4]" />
                   <p className="mt-1.5 font-mono text-[11px] text-zinc-200">Game Dev</p>
@@ -212,8 +229,11 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Real Verifiable Profile Facts (replaces fake telemetry) */}
-              <dl className="mt-4 space-y-2.5 rounded-xl border border-[#27272A] bg-[#09090B] p-4">
+              {/* Real Verifiable Profile Facts */}
+              <dl
+                style={{ transform: 'translateZ(14px)' }}
+                className="mt-4 space-y-2.5 rounded-xl border border-[#27272A] bg-[#09090B] p-4"
+              >
                 {siteConfig.profileCardFacts.map((fact) => (
                   <div
                     key={fact.label}
@@ -224,7 +244,7 @@ export function HeroSection() {
                   </div>
                 ))}
               </dl>
-            </div>
+            </Tilt3DCard>
           </motion.div>
         </div>
       </div>

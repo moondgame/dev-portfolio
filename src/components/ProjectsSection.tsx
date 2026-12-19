@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Images, Play } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
+import { Tilt3DCard } from './Tilt3DCard'
 import { projectsSectionData } from '../data/profile'
 import {
   projectCategories,
@@ -116,8 +117,13 @@ export function ProjectsSection({
                 tabIndex={0}
                 role="button"
                 aria-label={`Inspect ${project.title} screenshots and architecture`}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#121216] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#06B6D4]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+                className="group h-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
               >
+                <Tilt3DCard
+                  maxTilt={4.5}
+                  glareOpacity={0.12}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#121216] transition-colors duration-200 group-hover:border-[#06B6D4]/70"
+                >
                 {/* Uniform 16:9 Screenshot Showcase */}
                 <div className="relative aspect-video overflow-hidden border-b border-[#27272A] bg-[#09090B]">
                   <img
@@ -207,6 +213,7 @@ export function ProjectsSection({
                     </a>
                   </div>
                 </div>
+                </Tilt3DCard>
               </motion.article>
             ))}
           </AnimatePresence>

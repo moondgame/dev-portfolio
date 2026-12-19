@@ -1,16 +1,20 @@
-import { Terminal } from 'lucide-react'
 import { navLinks } from '../data/navigation'
 import { contactData, siteConfig } from '../data/profile'
+import { resolveAssetUrl } from '../utils/assets'
 
 export function Footer() {
   return (
     <footer className="border-t border-[#27272A] bg-[#09090B] py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div>
-          <div className="flex items-center gap-2 font-mono text-sm font-semibold text-zinc-200">
-            <Terminal className="h-4 w-4 text-[#06B6D4]" />
+          <a href="#top" className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold text-zinc-200">
+            <img
+              src={resolveAssetUrl(siteConfig.media.logo)}
+              alt="Moond logo"
+              className="h-7 w-7 rounded-full border border-[#27272A] bg-[#121216] object-contain p-0.5"
+            />
             <span>{siteConfig.brandName}</span>
-          </div>
+          </a>
           <p className="mt-1.5 text-xs text-zinc-400">{contactData.footer.tagline}</p>
         </div>
 
