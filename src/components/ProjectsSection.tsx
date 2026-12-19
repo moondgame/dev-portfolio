@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Images, Play } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
+import { SectionSlide } from './SectionSlide'
 import { Tilt3DCard } from './Tilt3DCard'
 import { projectsSectionData } from '../data/profile'
 import {
@@ -38,7 +39,7 @@ export function ProjectsSection({
   }, [activeTab])
 
   return (
-    <section id="projects" className="relative scroll-mt-16 border-b border-[#27272A]/80 py-20 sm:py-24">
+    <SectionSlide id="projects" accent="cyan" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header & Category Filter */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -238,6 +239,6 @@ export function ProjectsSection({
           </p>
         )}
       </div>
-    </section>
+    </SectionSlide>
   )
 }

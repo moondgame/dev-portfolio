@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Cpu, Gamepad2, Globe, Terminal } from 'lucide-react'
+import { SectionSlide } from './SectionSlide'
 import { projects, type ProjectItem } from '../data/projects'
 import { skillCategories, techStackMeta, type SkillItem } from '../data/skills'
 
@@ -24,7 +25,7 @@ export function TechStackSection({ onInspectProject }: TechStackSectionProps) {
   }, [selectedSkill])
 
   return (
-    <section id="tech-stack" className="relative scroll-mt-16 border-b border-[#27272A]/80 py-20 sm:py-24">
+    <SectionSlide id="tech-stack" accent="mixed" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#27272A] pb-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -140,6 +141,6 @@ export function TechStackSection({ onInspectProject }: TechStackSectionProps) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionSlide>
   )
 }

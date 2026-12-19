@@ -18,6 +18,24 @@ interface ProjectModalProps {
   onClose: () => void
 }
 
+const slideVariants = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir > 0 ? 48 : -48,
+    scale: 0.99,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir > 0 ? -48 : 48,
+    scale: 0.99,
+  }),
+}
+
 function ProjectModalBody({
   project,
   onClose,
@@ -25,7 +43,7 @@ function ProjectModalBody({
   project: ProjectItem
   onClose: () => void
 }) {
-  const [slideIndex, setSlideIndex] = useState(0)
+  const [[slideIndex, direction], setSlideState] = useState<[number, number]>([0, 1])
   const screenshots = project.screenshots
   const currentSlide = screenshots[slideIndex] ?? screenshots[0]
 
@@ -35,9 +53,9 @@ function ProjectModalBody({
       if (event.key === 'Escape') {
         onClose()
       } else if (event.key === 'ArrowRight' && totalSlides > 1) {
-        setSlideIndex((prev) => (prev + 1) % totalSlides)
+        setSlideState(([prev]) => [(prev + 1) % totalSlides, 1])
       } else if (event.key === 'ArrowLeft' && totalSlides > 1) {
-        setSlideIndex((prev) => (prev - 1 + totalSlides) % totalSlides)
+        setSlideState(([prev]) => [(prev - 1 + totalSlides) % totalSlides, -1])
       }
     }
 
@@ -53,12 +71,12 @@ function ProjectModalBody({
 
   const goPrev = () => {
     if (screenshots.length <= 1) return
-    setSlideIndex((prev) => (prev - 1 + screenshots.length) % screenshots.length)
+    setSlideState(([prev]) => [(prev - 1 + screenshots.length) % screenshots.length, -1])
   }
 
   const goNext = () => {
     if (screenshots.length <= 1) return
-    setSlideIndex((prev) => (prev + 1) % screenshots.length)
+    setSlideState(([prev]) => [(prev + 1) % screenshots.length, 1])
   }
 
   return (
@@ -84,15 +102,17 @@ function ProjectModalBody({
         {/* Manual 16:9 Screenshot Carousel */}
         {currentSlide && (
           <div className="relative aspect-video w-full overflow-hidden border-b border-[#27272A] bg-[#09090B]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.img
                 key={currentSlide.src}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 src={resolveAssetUrl(currentSlide.src)}
                 alt={`${project.title} — ${currentSlide.caption}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full object-cover object-top"
               />
             </AnimatePresence>
@@ -159,7 +179,7 @@ function ProjectModalBody({
                       role="tab"
                       aria-selected={active}
                       aria-label={`View screenshot ${idx + 1}`}
-                      onClick={() => setSlideIndex(idx)}
+                      onClick={() => setSlideState([idx, idx >= slideIndex ? 1 : -1])}
                       className={`h-2 rounded-full transition-all ${
                         active ? 'w-6 bg-[#06B6D4]' : 'w-2 bg-zinc-600 hover:bg-zinc-400'
                       }`}

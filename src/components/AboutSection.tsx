@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion'
 import { Box, Compass } from 'lucide-react'
+import { SectionSlide } from './SectionSlide'
 import { Tilt3DCard } from './Tilt3DCard'
 import { aboutData, siteConfig } from '../data/profile'
 import { resolveAssetUrl } from '../utils/assets'
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative scroll-mt-16 border-b border-[#27272A]/80 py-20 sm:py-24">
+    <SectionSlide id="about" accent="indigo" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <motion.div
@@ -123,6 +124,6 @@ export function AboutSection() {
           ))}
         </div>
       </div>
-    </section>
+    </SectionSlide>
   )
 }

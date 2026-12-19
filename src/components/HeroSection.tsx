@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
+  useTransform,
 } from 'framer-motion'
 import { ArrowDownRight, ChevronRight, Code2, Cpu, Gamepad2, MapPin } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
@@ -14,8 +16,17 @@ import { siteConfig } from '../data/profile'
 import { resolveAssetUrl } from '../utils/assets'
 
 export function HeroSection() {
+  const heroRef = useRef<HTMLElement | null>(null)
   const [highlightIdx, setHighlightIdx] = useState(0)
   const prefersReducedMotion = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const exitOpacity = useTransform(scrollYProgress, [0, 0.72, 1], [1, 0.92, 0.18])
+  const exitY = useTransform(scrollYProgress, [0, 1], [0, -36])
+  const exitScale = useTransform(scrollYProgress, [0, 0.75, 1], [1, 0.99, 0.96])
 
   // GPU-friendly cursor spotlight via MotionValues
   const mouseX = useMotionValue(500)
@@ -42,9 +53,10 @@ export function HeroSection() {
 
   return (
     <section
+      ref={heroRef}
       id="top"
       onMouseMove={handleMouseMove}
-      className="relative isolate overflow-hidden border-b border-[#27272A]/80 pt-28 pb-20 sm:pt-36 sm:pb-28"
+      className="relative isolate overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28"
     >
       {/* Subtle Background Image / Ambient Video */}
       <div
@@ -85,7 +97,10 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 -z-10"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <motion.div
+        style={prefersReducedMotion ? undefined : { opacity: exitOpacity, y: exitY, scale: exitScale }}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+      >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Static Readable Identity & Profession */}
           <motion.div
@@ -247,7 +262,7 @@ export function HeroSection() {
             </Tilt3DCard>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

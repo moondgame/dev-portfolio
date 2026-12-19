@@ -4,7 +4,7 @@ import { resolveAssetUrl } from '../utils/assets'
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#27272A] bg-[#09090B] py-10">
+    <footer className="bg-gradient-to-b from-transparent to-[#09090B]/95 py-12">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div>
           <a href="#top" className="inline-flex items-center gap-2.5 font-mono text-sm font-semibold text-zinc-200">

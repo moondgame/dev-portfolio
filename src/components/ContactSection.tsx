@@ -13,6 +13,7 @@ import {
   Send,
 } from 'lucide-react'
 import { GitHubIcon } from './BrandIcons'
+import { SectionSlide } from './SectionSlide'
 import { contactData, siteConfig } from '../data/profile'
 import type { ToastMessage } from './ToastContainer'
 
@@ -155,7 +156,7 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
   )}&body=${encodeURIComponent(formState.message)}`
 
   return (
-    <section id="contact" className="relative scroll-mt-16 py-20 sm:py-24">
+    <SectionSlide id="contact" accent="cyan" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -415,6 +416,6 @@ export function ContactSection({ onNotify }: ContactSectionProps) {
           </form>
         </div>
       </div>
-    </section>
+    </SectionSlide>
   )
 }
